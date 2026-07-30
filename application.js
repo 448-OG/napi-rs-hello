@@ -63,8 +63,7 @@ class Application {
     get(path, ...args) {
         // Instance of an Application type
         if (args.length === 1 && args[0] instanceof Application) {
-            this.native.withApplication(path, args[0].native);
-            return this;
+            return this.native.withApplication(path, args[0].native);
         }
         // Where at least one argument is itself an array
         if (args.some(Array.isArray)) {

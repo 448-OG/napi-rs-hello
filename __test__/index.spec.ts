@@ -54,7 +54,9 @@ test('dispatch: sub application', (t) => {
   const child = new Application()
 
   t.notThrows(() => {
-    app.get('/api', child)
+    const applicationResponse = app.get('/api', child)
+
+    console.log('Return type from FFI: ', applicationResponse)
   })
 
   t.pass()

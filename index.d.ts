@@ -2,7 +2,7 @@
 /* eslint-disable */
 export declare class Application {
   constructor()
-  withApplication(path: unknown, app: Application): void
+  withApplication(path: unknown, app: Application): string
   withFunctionHandlers(path: unknown, handlers: Array<(arg?: unknown) => unknown>): void
   withUnknownHandlers(path: unknown, handlers: Array<unknown>): void
 }
