@@ -3,6 +3,6 @@
 export declare class Application {
   constructor()
   withApplication(path: unknown, app: Application): string
-  withFunctionHandlers(path: unknown, handlers: Array<(arg?: unknown) => unknown>): void
+  withFunctionHandlers(method: string, path: unknown, handlers: Array<(arg?: unknown) => unknown>): void
   withUnknownHandlers(path: unknown, handlers: Array<unknown>): void
 }

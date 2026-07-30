@@ -23,9 +23,12 @@ impl Application {
   #[napi]
   pub fn with_function_handlers(
     &self,
+    method: String,
     path: Unknown<'static>,
     handlers: Vec<Function<'static>>,
   ) -> Result<()> {
+    println!("Method: {}", method);
+
     self.inspect_path(path)?;
 
     handlers.len();
