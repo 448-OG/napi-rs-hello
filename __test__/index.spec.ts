@@ -3,7 +3,7 @@ import { Application } from '../application.js'
 
 const handler = (_req: any, _res: any, _next: any) => {}
 
-test('dispatch: string path', (t) => {
+test('GET: string path', (t) => {
   const app = new Application()
 
   t.notThrows(() => {
@@ -13,7 +13,7 @@ test('dispatch: string path', (t) => {
   t.pass()
 })
 
-test('dispatch: RegExp path', (t) => {
+test('GET: RegExp path', (t) => {
   const app = new Application()
 
   t.notThrows(() => {
@@ -23,7 +23,7 @@ test('dispatch: RegExp path', (t) => {
   t.pass()
 })
 
-test('dispatch: multiple handlers', (t) => {
+test('GET: multiple handlers', (t) => {
   const app = new Application()
 
   t.notThrows(() => {
@@ -37,7 +37,7 @@ test('dispatch: multiple handlers', (t) => {
   t.pass()
 })
 
-test('dispatch: handler array', (t) => {
+test('GET: handler array', (t) => {
   const app = new Application()
 
   const handlers = [(_req: any, _res: any, next: any) => next(), (_req: any, _res: any, _next: any) => {}]
@@ -49,20 +49,20 @@ test('dispatch: handler array', (t) => {
   t.pass()
 })
 
-test('dispatch: sub application', (t) => {
+test('GET: sub application', (t) => {
   const app = new Application()
   const child = new Application()
 
   t.notThrows(() => {
-    const applicationResponse = app.get('/api', child)
+    const response = app.get('/api', child)
 
-    console.log('Return type from FFI: ', applicationResponse)
+    console.log('GET returned:', response)
   })
 
   t.pass()
 })
 
-test('dispatch: mixed handler params', (t) => {
+test('GET: mixed handler params', (t) => {
   const app = new Application()
 
   const h1 = (_req: any, _res: any, next: any) => next()
@@ -70,6 +70,78 @@ test('dispatch: mixed handler params', (t) => {
 
   t.notThrows(() => {
     app.get('/users', h1, [h2])
+  })
+
+  t.pass()
+})
+
+test('POST: string path', (t) => {
+  const app = new Application()
+
+  t.notThrows(() => {
+    app.post('/users', handler)
+  })
+
+  t.pass()
+})
+
+test('POST: RegExp path', (t) => {
+  const app = new Application()
+
+  t.notThrows(() => {
+    app.post(/^\/users$/, handler)
+  })
+
+  t.pass()
+})
+
+test('POST: multiple handlers', (t) => {
+  const app = new Application()
+
+  t.notThrows(() => {
+    app.post(
+      '/users',
+      (_req: any, _res: any, next: any) => next(),
+      (_req: any, _res: any, _next: any) => {},
+    )
+  })
+
+  t.pass()
+})
+
+test('POST: handler array', (t) => {
+  const app = new Application()
+
+  const handlers = [(_req: any, _res: any, next: any) => next(), (_req: any, _res: any, _next: any) => {}]
+
+  t.notThrows(() => {
+    app.post('/users', handlers)
+  })
+
+  t.pass()
+})
+
+test('POST: sub application', (t) => {
+  const app = new Application()
+  const child = new Application()
+
+  t.notThrows(() => {
+    const response = app.post('/api', child)
+
+    console.log('POST returned:', response)
+  })
+
+  t.pass()
+})
+
+test('POST: mixed handler params', (t) => {
+  const app = new Application()
+
+  const h1 = (_req: any, _res: any, next: any) => next()
+  const h2 = (_req: any, _res: any, _next: any) => {}
+
+  t.notThrows(() => {
+    app.post('/users', h1, [h2])
   })
 
   t.pass()
