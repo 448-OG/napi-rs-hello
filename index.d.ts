@@ -2,13 +2,7 @@
 /* eslint-disable */
 export declare class Application {
   constructor()
-  get1(path: unknown, handlers: Array<unknown>): void
-  get2(path: unknown, handlers: Array<unknown>): void
-  get3(path: unknown, app: Application): void
-  get4(path: unknown, handlers: Array<unknown>): void
-  get5(path: unknown, handlers: Array<unknown>): void
+  withApplication(path: unknown, app: Application): void
+  withFunctionHandlers(path: unknown, handlers: Array<(arg?: unknown) => unknown>): void
+  withUnknownHandlers(path: unknown, handlers: Array<unknown>): void
 }
-
-export declare function multiply(left: number, right: number): number
-
-export declare function plus100(input: number): number

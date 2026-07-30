@@ -59,3 +59,16 @@ test('dispatch: sub application', (t) => {
 
   t.pass()
 })
+
+test('dispatch: mixed handler params', (t) => {
+  const app = new Application()
+
+  const h1 = (_req: any, _res: any, next: any) => next()
+  const h2 = (_req: any, _res: any, _next: any) => {}
+
+  t.notThrows(() => {
+    app.get('/users', h1, [h2])
+  })
+
+  t.pass()
+})

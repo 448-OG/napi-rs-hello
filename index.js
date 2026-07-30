@@ -747,5 +747,3 @@ if (!nativeBinding) {
 
 module.exports = nativeBinding
 module.exports.Application = nativeBinding.Application
-module.exports.multiply = nativeBinding.multiply
-module.exports.plus100 = nativeBinding.plus100
