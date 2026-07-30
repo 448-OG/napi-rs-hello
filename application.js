@@ -60,28 +60,23 @@ export interface IRouterMatcher<
 */
 class Application {
     native = new index_1.Application();
-    //
-    // Single implementation
-    //
     get(path, ...args) {
+        // Instance of an Application type
         if (args.length === 1 && args[0] instanceof Application) {
-            this.native.get3(path, args[0].native);
+            this.native.withApplication(path, args[0].native);
             return this;
         }
-        if (path instanceof RegExp) {
-            this.native.get1(path, args);
+        // Where at least one argument is itself an array
+        if (args.some(Array.isArray)) {
+            this.native.withUnknownHandlers(path, args);
             return this;
         }
-        if (typeof path === 'string' && args.some(Array.isArray)) {
-            this.native.get2(path, args);
+        // Where every JS argument is a function
+        if (args.every((arg) => typeof arg === 'function')) {
+            this.native.withFunctionHandlers(path, args);
             return this;
         }
-        if (typeof path === 'string' && args.length > 1) {
-            this.native.get5(path, args);
-            return this;
-        }
-        this.native.get4(path, args);
-        return this;
+        throw new TypeError('Unsupported arguments passed to Application.get()');
     }
 }
 exports.Application = Application;
